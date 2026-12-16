@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Bedanya: Pasar Malam — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Cari Bedanya <span class="brand-sub">Spot the Difference</span></h1>
+      <p id="level-name">Level 1 · Pasar Malam — Night Market</p>
+    </div>
+    <div id="counter-box" aria-live="polite">
+      <div id="counter-label">Differences left</div>
+      <div id="counter"><span id="left-count">7</span><span id="counter-total"> / 7</span></div>
+      <div id="pips"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><span class="stat-label">Time</span><span id="timer">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score">0</span></div>
+      <div class="stat"><span class="stat-label">Hints</span><span id="hints">3</span></div>
+    </div>
+  </header>
+
+  <nav id="controls">
+    <div id="level-tabs" role="tablist" aria-label="Levels">
+      <button class="tab active" data-level="0">1 · Pasar Malam</button>
+      <button class="tab" data-level="1">2 · Stasiun Kereta</button>
+      <button class="tab" data-level="2">3 · Pantai Senja</button>
+    </div>
+    <div id="actions">
+      <button id="btn-hint" title="Hint (H)">💡 Hint</button>
+      <button id="btn-pause" title="Pause (P)">⏸ Pause</button>
+      <button id="btn-restart" title="Restart level (R)">↻ Restart</button>
+    </div>
+  </nav>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <canvas id="panel-a" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-b" width="560" height="420"></canvas>
+      <figcaption>Find the changes</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Level complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="message-bar">
+    <p id="message">Click a spot that differs between the two pictures. 7 differences are hiding in this scene.</p>
+    <p id="keys">Keys: <b>H</b> hint · <b>P</b> pause · <b>R</b> restart · <b>1–3</b> level</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
